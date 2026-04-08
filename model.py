@@ -1,7 +1,6 @@
 import cv2
 import numpy as np
 
-# Load Haar Cascade for face detection (built-in OpenCV)
 face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
 
 def get_brightness(image):
@@ -46,13 +45,12 @@ def aesthetic_score(image):
     faces = detect_faces(image)
     face_score = face_quality_score(image, faces)
 
-    # Slightly smarter weighted average
     score = (
         0.2 * brightness +
         0.25 * sharpness +
         0.2 * contrast +
         0.2 * colorfulness +
-        0.15 * face_score   # NEW: face importance
+        0.15 * face_score   
     )
 
     return round(score * 10, 2), len(faces)
